@@ -1,0 +1,79 @@
+@extends('main')
+
+@section('dynamic_page')
+
+<head>
+    <meta http-equiv="refresh" content="10">
+</head>
+
+<div id="content-wrapper" class="d-flex flex-column">
+    <div id="content">
+
+        @include('layouts.topbar')
+        
+        <div class="container-fluid">
+            <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                <h1 class="h3 mb-0 text-gray-800">SNMP Dashboard</h1>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow h-100 py-2" style="min-height: 20vh;">
+                        <div class="card-body d-flex flex-column justify-content-center">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-lg font-weight-bold text-primary text-uppercase mb-1" style="font-size: 1.5rem;">System Uptime</div>
+                                    <div class="h3 mb-0 font-weight-bold text-gray-800" style="font-size: 2.5rem;">{{ $devices[0]['uptime'] ?? '-' }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow h-100 py-2" style="min-height: 20vh;">
+                        <div class="card-body d-flex flex-column justify-content-center">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-lg font-weight-bold text-success text-uppercase mb-1" style="font-size: 1.5rem;">CPU Idle</div>
+                                    <div class="h3 mb-0 font-weight-bold text-gray-800" style="font-size: 2.5rem;">{{ $devices[0]['cpu'] ?? '-' }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow h-100 py-2" style="min-height: 20vh;">
+                        <div class="card-body d-flex flex-column justify-content-center">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-lg font-weight-bold text-info text-uppercase mb-1" style="font-size: 1.5rem;">Free Memory</div>
+                                    <div class="h3 mb-0 font-weight-bold text-gray-800" style="font-size: 2.5rem;">{{ $devices[0]['mem'] ?? '-' }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow h-100 py-2" style="min-height: 20vh;">
+                        <div class="card-body d-flex flex-column justify-content-center">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-lg font-weight-bold text-warning text-uppercase mb-1" style="font-size: 1.5rem;">Last Checked</div>
+                                    <div class="h3 mb-0 font-weight-bold text-gray-800" style="font-size: 2.5rem;">{{ $devices[0]['checked_at'] ?? now() }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @include('layouts.footer')
+</div>
+
+@endsection
